@@ -195,6 +195,21 @@ document.addEventListener("keyup", () => {
   interfaceBtn.classList.remove('blowup')
 });
 
+// events button 
+let eventBtn = document.querySelector('a[href="#events"]')
+let scale = 1
+
+eventBtn.addEventListener("wheel", (event) => {
+  event.preventDefault();
+
+  scale += event.deltaY * -0.01;
+
+  scale = Math.min(Math.max(0.125, scale), 99);
+
+  eventBtn.style.transform = `scale(${scale})`
+
+} )
+
 // interaction button
 // Stap 1: querySelector 
 const interactionBtn = document.querySelector('a[href="#interaction"]')
